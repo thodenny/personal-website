@@ -1,7 +1,8 @@
 // ── Record collection ─────────────────────────────────────────────────────
 //
 // Real vinyl on the shelf. The record I'm spinning right now sits up top —
-// on the homepage it doubles as the music player (the "Now Spinning" widget).
+// on the homepage it doubles as the music player (the "Now Spinning" widget),
+// unless homeSong below is set, which then plays there instead.
 //
 // nowSpinningId — the `id` of the record featured at the top of the page
 //                 and in the homepage Now Spinning widget. Must match an
@@ -31,6 +32,22 @@
 var nowSpinningId = 'dawn-fm';
 
 var nowSpinningSince = 'today';
+
+// Homepage song — what the Now Spinning player on the homepage plays. It is
+// separate from the shelf, so it can be any song, not only one from a record I
+// own. Fields: title, artist, year, album (optional), cover (image at the site
+// root), note (optional), audio (mp3 at the site root), youtube (optional link). Set homeSong to null
+// and the homepage goes back to playing the nowSpinningId record's track.
+var homeSong = {
+  title:  'You Can Do Magic',
+  artist: 'America',
+  year:   1982,
+  album:  'View from the Ground',
+  cover:  'view-from-the-ground.jpg',
+  note:   'Written and produced by Russ Ballard. It put America back in the top ten in 1982.',
+  audio:  'you-can-do-magic.mp3',
+  youtube: 'https://www.youtube.com/watch?v=tt4cR9szMS8'
+};
 
 var recordCollection = [
   {

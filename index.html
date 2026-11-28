@@ -228,10 +228,10 @@
     <nav class="main-nav">
       <a href="/" class="nav-title">thomas denny</a>
       <a href="/" class="nav-link active">Home</a>
+      <a href="/books" class="nav-link">Books</a>
       <a href="/now"   class="nav-link">Now</a>
       <a href="/about" class="nav-link">About Me</a>
       <a href="/blog"  class="nav-link">Blog</a>
-      <a href="/books" class="nav-link">Books</a>
       <a href="/projects" class="nav-link">Projects</a>
     </nav>
 
@@ -312,14 +312,17 @@
               <span class="contact-icon">in</span>
               <span>LinkedIn</span>
             </a>
+            <!-- Hidden for now (Nov 2026): Newsletter link. Remove this comment wrapper to bring it back.
             <a href="/newsletter" class="contact-row">
               <span class="contact-icon">✦</span>
               <span>Newsletter</span>
             </a>
+            -->
             <a href="https://thomasdenny.co/" target="_blank" class="contact-row" rel="noopener noreferrer">
               <span class="contact-icon">⬡</span>
               <span>Professional Site</span>
             </a>
+            <!-- Hidden for now (Nov 2026): Strava link. Remove this comment wrapper to bring it back.
             <a href="https://www.strava.com/athletes/124421039" class="contact-row">
               <span class="contact-icon" style="display:flex; align-items:center; justify-content:center;">
                 <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -329,6 +332,7 @@
               </span>
               <span>Strava</span>
             </a>
+            -->
           </div>
         </div>
 
@@ -501,7 +505,8 @@
         <!-- ================================================
              NEWSLETTER TEASER
         ================================================ -->
-        <div class="section-header">Newsletter</div>
+        <!-- Hidden for now (Nov 2026): Newsletter signup box. Remove this comment wrapper to bring it back.
+            <div class="section-header">Newsletter</div>
         <div class="content-box">
           <p style="margin: 0 0 12px 0;">Occasional updates. New posts, things I'm reading, what I'm building. No schedule. Just when something's worth sharing.</p>
           <form
@@ -522,6 +527,7 @@
           </form>
           <p style="margin: 8px 0 0 0; font-size: 11px; color: #666;"><a href="/newsletter">Learn more →</a></p>
         </div>
+            -->
 
         <!-- ================================================
              INTERESTS
@@ -573,13 +579,15 @@
   <script src="script.js"></script>
 
   <!-- ── Now Spinning card ─────────────────────────────────────────────── -->
-  <script src="records-data.js"></script>
+  <script src="records-data.js?v=2026112802"></script>
   <script>
     (function() {
       var card = document.getElementById('home-now-spinning');
       if (!card || typeof recordCollection === 'undefined') return;
 
-      var rec = recordCollection.filter(function(r) {
+      // homeSong (records-data.js) plays here when set; otherwise the featured record does.
+      var song = typeof homeSong !== 'undefined' && homeSong ? homeSong : null;
+      var rec = song || recordCollection.filter(function(r) {
         return r.id === (typeof nowSpinningId !== 'undefined' ? nowSpinningId : null);
       })[0];
       if (!rec) {
@@ -616,6 +624,10 @@
         : '';
 
       var meta = '';
+      if (song && song.album) {
+        meta += '<span class="hs-track">From <strong>' +
+          escapeHTML(song.album) + '</strong></span><span class="hs-sep">&middot;</span>';
+      }
       if (rec.track) {
         meta += '<span class="hs-track">&#9656; <strong>' +
           escapeHTML(rec.track) + '</strong></span><span class="hs-sep">&middot;</span>';
@@ -636,7 +648,7 @@
           '<div class="hs-eyebrow"><span class="hs-pip"></span>Now Spinning</div>' +
           '<div class="hs-title">' + escapeHTML(rec.title) + '</div>' +
           '<div class="hs-artist">' + escapeHTML(rec.artist) +
-            ' &middot; ' + escapeHTML(rec.year) + '</div>' +
+            (rec.year ? ' &middot; ' + escapeHTML(rec.year) : '') + '</div>' +
           '<div class="hs-note">' + escapeHTML(rec.note || '') + '</div>' +
           '<div class="hs-meta">' + meta + '</div>' +
         '</div>' +
@@ -773,7 +785,8 @@
       { title: 'Blog',          type: 'page', desc: 'Posts on running, AI, building things, and whatever else is on my mind.',  url: '/blog',         keywords: 'blog posts writing essays' },
       { title: 'Books',         type: 'page', desc: 'Running list of books I\'ve read with ratings and notes.',                 url: '/books',        keywords: 'books reading list' },
       { title: 'Projects',      type: 'page', desc: 'Things I\'ve built — personal projects and GenAI coursework.',             url: '/projects',     keywords: 'projects built portfolio' },
-      { title: 'Newsletter',   type: 'page', desc: 'Occasional updates — new posts, things I\'m reading, what I\'m building.',   url: '/newsletter',   keywords: 'newsletter subscribe email updates reading building' },
+      // Hidden for now (Nov 2026):
+      // { title: 'Newsletter',   type: 'page', desc: 'Occasional updates — new posts, things I\'m reading, what I\'m building.',   url: '/newsletter',   keywords: 'newsletter subscribe email updates reading building' },
       { title: 'Pics',         type: 'page', desc: 'Photos — family, travel, Austin, and life.',                                  url: '/pics',         keywords: 'photos pictures gallery family travel austin life' },
       { title: 'Repertoire',   type: 'page', desc: 'Songs I play on guitar — with difficulty level, status, and genre.',          url: '/repertoire',   keywords: 'repertoire guitar songs music eric clapton metallica pink floyd eagles practice' },
 
