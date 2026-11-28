@@ -300,6 +300,11 @@ var library = [
   { title: 'The Holy Quran', author: 'Maulana Muhammad Ali', shelf: 'faith', country: 'Pakistan', cover: 'covers/the-holy-quran.jpg' },
   { title: 'Bhagavad Gita As It Is', author: 'A. C. Bhaktivedanta Swami Prabhupada', shelf: 'faith', country: 'India', cover: 'covers/bhagavad-gita-as-it-is.jpg' },
   { title: 'The Book of Mormon', shelf: 'faith', cover: 'covers/the-book-of-mormon.jpg' },
+
+  // Added Nov 2026
+  { title: 'The New Jim Crow', author: 'Michelle Alexander', shelf: 'stories', country: 'United States', cover: 'covers/the-new-jim-crow.jpg' },
+  { title: 'Moonwalk', author: 'Michael Jackson', shelf: 'memoir', country: 'United States', cover: 'covers/moonwalk.jpg' },
+  { title: 'Thinking in Systems', author: 'Donella H. Meadows', shelf: 'ideas', country: 'United States', cover: 'covers/thinking-in-systems.jpg' },
 ];
 
 // Read elsewhere: books he has read but doesn't own (borrowed, library,
@@ -386,5 +391,9 @@ var wantToRead = [
   { title: 'The Remains of the Day', author: 'Kazuo Ishiguro', country: 'United Kingdom', cover: 'covers/the-remains-of-the-day.jpg', tags: ['fiction', 'literary'],
     note: 'A butler looks back on a life given entirely to duty and starts to wonder what it cost him.' },
   { title: 'Thinking in Systems', author: 'Donella H. Meadows', country: 'United States', cover: 'covers/thinking-in-systems.jpg', tags: ['nonfiction', 'science'],
-    note: 'A primer on feedback loops, delays and leverage points, and why systems so often behave in ways nobody intended.' }
+    note: 'A primer on feedback loops, delays and leverage points, and why systems so often behave in ways nobody intended.' },
+  { title: 'The New Jim Crow', tags: ['nonfiction', 'history'],
+    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' },
+  { title: 'Moonwalk', tags: ['nonfiction', 'memoir'],
+    note: 'Michael Jackson\'s own account of his life, written at 29, the year after Bad.' }
 ];
