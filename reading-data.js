@@ -382,18 +382,25 @@ var readingProjects = [
   }
 ];
 
-// Want to read: books he plans to read, in the order added. Same fields as a
-// library book: { title, author, country, tags, cover, note }. If he owns it,
-// just the title is enough; the page pulls the rest from the library entry.
+// Up next: the reading queue, in the order he plans to read them. The Want to
+// read tab numbers these 1, 2, 3 … and lists them first; reorder the array to
+// reorder the queue. Same fields as a want-to-read book (below).
+var upNext = [
+  { title: 'Moonwalk', tags: ['nonfiction', 'memoir'],
+    note: 'Michael Jackson\'s own account of his life, written at 29, the year after Bad.' },
+  { title: 'Thinking in Systems', tags: ['nonfiction', 'science'],
+    note: 'A primer on feedback loops, delays and leverage points, and why systems so often behave in ways nobody intended.' },
+  { title: 'The New Jim Crow', tags: ['nonfiction', 'history'],
+    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' }
+];
+
+// Want to read: books he wants to get to someday, in the order added; shown
+// under the Up next queue, without numbers. Fields: { title, author, country,
+// tags, cover, note }. If he owns it, just the title is enough; the page pulls
+// the rest from the library entry. A book lives in upNext or here, not both.
 var wantToRead = [
   { title: 'The Death of Ivan Ilyich', author: 'Leo Tolstoy', country: 'Russia', cover: 'covers/the-death-of-ivan-ilyich.jpg', tags: ['fiction', 'classic', 'translated'],
     note: 'A man realizes, too late, that he spent his life on the wrong things.' },
   { title: 'The Remains of the Day', author: 'Kazuo Ishiguro', country: 'United Kingdom', cover: 'covers/the-remains-of-the-day.jpg', tags: ['fiction', 'literary'],
-    note: 'A butler looks back on a life given entirely to duty and starts to wonder what it cost him.' },
-  { title: 'Thinking in Systems', author: 'Donella H. Meadows', country: 'United States', cover: 'covers/thinking-in-systems.jpg', tags: ['nonfiction', 'science'],
-    note: 'A primer on feedback loops, delays and leverage points, and why systems so often behave in ways nobody intended.' },
-  { title: 'The New Jim Crow', tags: ['nonfiction', 'history'],
-    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' },
-  { title: 'Moonwalk', tags: ['nonfiction', 'memoir'],
-    note: 'Michael Jackson\'s own account of his life, written at 29, the year after Bad.' }
+    note: 'A butler looks back on a life given entirely to duty and starts to wonder what it cost him.' }
 ];
