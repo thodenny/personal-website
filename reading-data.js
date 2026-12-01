@@ -77,21 +77,41 @@ var booksFinished = [
     tags: ['nonfiction', 'ai-tech'], pages: 360, country: 'United States',
     note: "A clear-eyed takedown of AI hype. The distinction between predictive AI (mostly snake oil) and generative AI (genuinely capable, but not magic) is the book's best contribution. Worth reading if you work near this stuff and want the vocabulary to push back on inflated claims." },
 
-  { num: '11', shelf: 'tech', date: '2026-11-07', approxDate: true, started: '2026-06-23', title: 'Ghost Work', author: 'Mary L. Gray & Siddharth Suri', rating: 5, dnf: true,
+  { num: '11', shelf: 'tech', date: '2026-07-18', approxDate: true, started: '2026-06-05', title: 'Age of Invisible Machines', author: 'Robb Wilson & Josh Tyson', rating: 5, dnf: true,
+    cover: 'covers/age-of-invisible-machines.jpg', goodreads: 'https://www.goodreads.com/book/show/61645577-age-of-invisible-machines',
+    tags: ['nonfiction', 'ai-tech'], pages: 256, pagesRead: 152, country: 'United States',
+    note: 'A guide to orchestrating AI agents and making organizations more self-driving.' },
+
+  { num: '12', shelf: 'tech', date: '2026-11-07', approxDate: true, started: '2026-06-23', title: 'Ghost Work', author: 'Mary L. Gray & Siddharth Suri', rating: 5, dnf: true,
     cover: 'ghost_work.png', goodreads: 'https://www.goodreads.com/book/show/41963432-ghost-work',
     tags: ['nonfiction', 'ai-tech'], pages: 288, pagesRead: 100, country: 'United States',
     note: "The hidden human labor behind AI — the on-demand workers who train models, moderate content, and fill the gaps machines can't close." },
 
-  { num: '12', shelf: 'tech', date: '2026-11-07', title: 'Co-Existence', author: 'Ethan Mollick', rating: 7,
+  { num: '13', shelf: 'tech', date: '2026-11-07', title: 'Co-Existence', author: 'Ethan Mollick', rating: 7,
     cover: 'co-existence.png', goodreads: 'https://www.goodreads.com/book/show/245786509-co-existence',
     tags: ['nonfiction', 'ai-tech'], pages: 240, country: 'United States',
     note: "The Next Phase of AI. Mollick's follow-up to Co-Intelligence." },
 
-  { num: '13', shelf: 'stories', date: '2026-11-07', started: '2026-11-07', title: 'Sapiens', author: 'Yuval Noah Harari', inProgress: true,
+  { num: '14', shelf: 'stories', date: '2026-11-07', started: '2026-11-07', title: 'Sapiens', author: 'Yuval Noah Harari', inProgress: true,
     cover: 'sapiens.png', goodreads: 'https://www.goodreads.com/book/show/23198201',
     tags: ['nonfiction', 'history'], pages: 466, pagesRead: 400, country: 'Israel',
     note: 'A brief history of humankind, from 70,000 years ago through the cognitive, agricultural, and scientific revolutions.' }
 ];
+
+// How Thomas rates books, set in Nov 2026. Shown on /books under "How I rate"
+// and as the hover text on every N/10 score.
+var ratingScale = {
+  10: 'Changed how I think or live. I\'d reread it.',
+  9: 'Top 8 contender. I\'d hand it to anyone.',
+  8: 'Great. Stayed with me after.',
+  7: 'Good. Enjoyed it, glad I read it.',
+  6: 'Fine. A few useful ideas.',
+  5: 'Meh. Could have been an article.',
+  4: 'Weak. Had to push myself to keep going.',
+  3: 'Bad. Wouldn\'t recommend it.',
+  2: 'A slog.',
+  1: 'Wish I could get the time back.'
+};
 
 // Display names for tag slugs. A slug without an entry is title-cased.
 var bookTagLabels = {
@@ -228,7 +248,6 @@ var library = [
   { title: 'Budgeting 101', author: 'Michele Cagan', shelf: 'money', read: true, rating: 7, country: 'United States', cover: 'covers/budgeting-101.jpg' },
   { title: 'The Richest Man in Babylon', author: 'George S. Clason', shelf: 'money', read: true, rating: 7, country: 'United States', cover: 'covers/the-richest-man-in-babylon.jpg' },
   { title: 'Clapton', author: 'Eric Clapton', shelf: 'memoir', country: 'United Kingdom', cover: 'covers/clapton.jpg' },
-  { title: 'Age of Invisible Machines', author: 'Robb Wilson & Josh Tyson', shelf: 'tech', country: 'United States', cover: 'covers/age-of-invisible-machines.jpg' },
   // Business & self shelf
   { title: 'The 5 Types of Wealth', author: 'Sahil Bloom', shelf: 'money', read: true, rating: 6, country: 'United States', cover: 'covers/the-5-types-of-wealth.jpg' },
   { title: 'The Book of Joy', author: 'Dalai Lama, Desmond Tutu & Douglas Abrams', shelf: 'faith', country: ['India', 'South Africa', 'United States'], cover: 'covers/the-book-of-joy.jpg' },
