@@ -412,7 +412,9 @@ var upNext = [
   { title: 'Thinking in Systems', tags: ['nonfiction', 'science'],
     note: 'A primer on feedback loops, delays and leverage points, and why systems so often behave in ways nobody intended.' },
   { title: 'The New Jim Crow', tags: ['nonfiction', 'history'],
-    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' }
+    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' },
+  { title: 'Guns, Germs, and Steel', author: 'Jared Diamond', country: 'United States', cover: 'covers/guns-germs-and-steel.jpg', tags: ['nonfiction', 'history', 'science'],
+    note: 'Why some societies ended up conquering others: geography, crops and germs, not anything about the people themselves.' }
 ];
 
 // Want to read: books he wants to get to someday, in the order added; shown
@@ -423,7 +425,5 @@ var wantToRead = [
   { title: 'The Death of Ivan Ilyich', author: 'Leo Tolstoy', country: 'Russia', cover: 'covers/the-death-of-ivan-ilyich.jpg', tags: ['fiction', 'classic', 'translated'],
     note: 'A man realizes, too late, that he spent his life on the wrong things.' },
   { title: 'The Remains of the Day', author: 'Kazuo Ishiguro', country: 'United Kingdom', cover: 'covers/the-remains-of-the-day.jpg', tags: ['fiction', 'literary'],
-    note: 'A butler looks back on a life given entirely to duty and starts to wonder what it cost him.' },
-  { title: 'Guns, Germs, and Steel', author: 'Jared Diamond', country: 'United States', cover: 'covers/guns-germs-and-steel.jpg', tags: ['nonfiction', 'history', 'science'],
-    note: 'Why some societies ended up conquering others: geography, crops and germs, not anything about the people themselves.' }
+    note: 'A butler looks back on a life given entirely to duty and starts to wonder what it cost him.' }
 ];
