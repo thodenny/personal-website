@@ -20,6 +20,8 @@
 //   tags        genre slugs; labels live in bookTagLabels below
 //   note        one-liner shown under the book (HTML allowed)
 //   pages       page count
+//   pagesRead   pages actually read, for a DNF or the book in progress (the
+//               Pages read total counts it; finished books count all pages)
 //   shelf       Library shelf (a key in libraryShelves below)
 //   country     author's country, or an array for several — names must
 //               match world-map-data.js (e.g. 'United States', 'United Kingdom')
@@ -67,7 +69,7 @@ var booksFinished = [
 
   { num: '09', shelf: 'self', date: '2026-05-09', approxDate: true, title: "I Didn't Do the Thing Today", author: 'Madeleine Dore', rating: 5, dnf: true,
     cover: 'i-didnt-do-the-thing-today.jpg', notes: '/book-notes-i-didnt-do-the-thing-today', goodreads: 'https://www.goodreads.com/book/show/58210932-i-didn-t-do-the-thing-today',
-    tags: ['nonfiction', 'productivity'], pages: 304, country: 'Australia',
+    tags: ['nonfiction', 'productivity'], pages: 304, pagesRead: 100, country: 'Australia',
     note: "Some decent ideas to sit with, but none of it felt new. A 5 for me because I'd already heard most of these conversations elsewhere — if it's your first pass through the productivity-guilt space, you'd probably get more out of it." },
 
   { num: '10', shelf: 'tech', date: '2026-06-04', title: 'AI Snake Oil', author: 'Arvind Narayanan & Sayash Kapoor', rating: 7,
@@ -77,7 +79,7 @@ var booksFinished = [
 
   { num: '11', shelf: 'tech', date: '2026-11-07', approxDate: true, started: '2026-06-23', title: 'Ghost Work', author: 'Mary L. Gray & Siddharth Suri', rating: 5, dnf: true,
     cover: 'ghost_work.png', goodreads: 'https://www.goodreads.com/book/show/41963432-ghost-work',
-    tags: ['nonfiction', 'ai-tech'], pages: 288, country: 'United States',
+    tags: ['nonfiction', 'ai-tech'], pages: 288, pagesRead: 100, country: 'United States',
     note: "The hidden human labor behind AI — the on-demand workers who train models, moderate content, and fill the gaps machines can't close." },
 
   { num: '12', shelf: 'tech', date: '2026-11-07', title: 'Co-Existence', author: 'Ethan Mollick', rating: 7,
@@ -87,7 +89,7 @@ var booksFinished = [
 
   { num: '13', shelf: 'stories', date: '2026-11-07', started: '2026-11-07', title: 'Sapiens', author: 'Yuval Noah Harari', inProgress: true,
     cover: 'sapiens.png', goodreads: 'https://www.goodreads.com/book/show/23198201',
-    tags: ['nonfiction', 'history'], pages: 466, country: 'Israel',
+    tags: ['nonfiction', 'history'], pages: 466, pagesRead: 400, country: 'Israel',
     note: 'A brief history of humankind, from 70,000 years ago through the cognitive, agricultural, and scientific revolutions.' }
 ];
 

@@ -321,7 +321,7 @@
   </div>
 
   <script src="../script.js"></script>
-  <script src="../reading-data.js?v=2026112804"></script>
+  <script src="../reading-data.js?v=2026120101"></script>
   <script src="../world-map-data.js?v=20261109"></script>
   <script>
 // Helpers and derived lists, built from reading-data.js.
@@ -350,6 +350,8 @@ var M = (function() {
   function authorsOf(b) { return b.author ? b.author.split(/ & |, /) : []; }
   function countriesOf(b) { return b.country ? [].concat(b.country) : []; }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  // Pages actually read: the whole book once finished, pagesRead for a DNF or the current book.
+  function pagesRead(b) { return b.dnf || b.inProgress ? (b.pagesRead || 0) : (b.pages || 0); }
 
   var books = booksFinished.map(function(b, i) { b._i = i; b.status = b.inProgress ? 'reading' : b.dnf ? 'dnf' : 'read'; return b; });
   var finished = books.filter(function(b) { return !b.inProgress; });
@@ -393,6 +395,8 @@ var M = (function() {
     var pages = withPages.reduce(function(s, b) { return s + b.pages; }, 0);
     var avg = done.length ? done.reduce(function(s, b) { return s + b.rating; }, 0) / done.length : 0;
     var byLen = withPages.slice().sort(function(x, z) { return z.pages - x.pages; });
+    var touched = books.filter(function(b) { return y === 'all' || year(b) === y; });
+    var read = touched.reduce(function(s, b) { return s + pagesRead(b); }, 0);
     var countries = {}, authors = {}, genres = {};
     done.forEach(function(b) {
       countriesOf(b).forEach(function(c) { countries[c] = (countries[c] || 0) + 1; });
@@ -402,6 +406,7 @@ var M = (function() {
     var has = function(t) { return function(b) { return (b.tags || []).indexOf(t) !== -1; }; };
     return {
       year: y, books: yr.length, done: done.length, dnf: yr.length - done.length, pages: pages,
+      pagesRead: read, partial: read - pages, avgLen: withPages.length ? Math.round(pages / withPages.length) : 0,
       avg: avg, eightPlus: done.filter(function(b) { return b.rating >= 8; }).length,
       fiction: done.filter(has('fiction')).length, nonfiction: done.filter(has('nonfiction')).length,
       longest: byLen[0], shortest: byLen[byLen.length - 1],
@@ -446,7 +451,7 @@ var M = (function() {
   return {
     $: $, esc: esc, plain: plain, shortDate: shortDate, year: year, tagLabel: tagLabel, link: link, a: a,
     authorsOf: authorsOf, countriesOf: countriesOf, plural: plural, when: when, cover: cover, badge: badge,
-    rating: rating, stats: stats, shade: shade, mapSvg: mapSvg, topEightBooks: topEightBooks, projectSlots: projectSlots,
+    rating: rating, stats: stats, pagesRead: pagesRead, shade: shade, mapSvg: mapSvg, topEightBooks: topEightBooks, projectSlots: projectSlots,
     books: books, finished: finished, completed: completed, reading: reading, shelfBooks: shelfBooks,
     everything: everything, statsYear: statsYear, years: years
   };
@@ -461,8 +466,14 @@ var M = (function() {
     // Currently reading: one book gets the full card with its note; two or more
     // stack as smaller cards without notes so the box stays about the same height.
     var many = M.reading.length > 1;
+    function progress(b) {
+      if (!b.pagesRead || !b.pages) return '';
+      var pct = Math.min(100, Math.round(b.pagesRead / b.pages * 100));
+      return '<div class="prog-bar" role="progressbar" aria-label="Progress in ' + esc(b.title) + '" aria-valuemin="0" aria-valuemax="' + b.pages + '" aria-valuenow="' + b.pagesRead + '"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="meta">Page ' + b.pagesRead + ' of ' + b.pages + ' · ' + pct + '%</div>';
+    }
     $('now').innerHTML = M.reading.length ? M.reading.map(function(b) {
-      return '<div class="now' + (many ? ' now-sm' : '') + '">' + M.a(M.link(b), M.cover(b)) + '<div><h2>' + M.a(M.link(b), esc(b.title)) + '</h2><div class="meta">' + esc(b.author) + '<br>' + M.when(b) + '</div>' + (b.note && !many ? '<p>' + b.note + '</p>' : '') + '</div></div>';
+      return '<div class="now' + (many ? ' now-sm' : '') + '">' + M.a(M.link(b), M.cover(b)) + '<div><h2>' + M.a(M.link(b), esc(b.title)) + '</h2><div class="meta">' + esc(b.author) + '<br>' + M.when(b) + '</div>' + progress(b) + (b.note && !many ? '<p>' + b.note + '</p>' : '') + '</div></div>';
     }).join('') : '<p class="meta">Between books.</p>';
     $('t8').innerHTML = M.topEightBooks().map(function(b) { return M.a(M.link(b), M.cover(b) + '<span class="t">' + esc(b.title) + '</span>'); }).join('');
 
@@ -603,7 +614,7 @@ var M = (function() {
       } else {
         $('results').innerHTML = '<ul class="list">' + list.map(function(b, i) {
           var nid = 'n' + i;
-          var meta = [esc(b.author || ''), b.date ? M.when(b) : '', b._want ? M.countriesOf(b).join(' &amp; ') : '',
+          var meta = [esc(b.author || ''), b.date ? M.when(b) : '', b.num && b.pages ? (b.dnf || b.inProgress ? (b.pagesRead ? b.pagesRead + ' of ' + b.pages + '&nbsp;pp' : b.pages + '&nbsp;pp') : b.pages + '&nbsp;pp') : '', b._want ? M.countriesOf(b).join(' &amp; ') : '',
             b.tags ? b.tags.map(M.tagLabel).join(', ') : (shelfNames[b.shelf] || ''), b.onShelf ? '<strong>On my shelf</strong>' : '', b.notOwned ? 'Not on my shelves' : '']
             .filter(Boolean).join(' · ');
           var prev = list[i - 1], sec = '';
@@ -677,7 +688,7 @@ var M = (function() {
     function renderStats() {
       S = M.stats(state.year);
       var everyYear = state.year === 'all';
-      $('tiles').innerHTML = [[S.books, everyYear ? 'Books read' : 'Read in ' + S.year], [S.pages.toLocaleString(), 'Pages'],
+      $('tiles').innerHTML = [[S.books, everyYear ? 'Books read' : 'Read in ' + S.year], [S.pagesRead.toLocaleString(), 'Pages read'],
         [S.done ? S.avg.toFixed(1) : '–', 'Avg rating'], [M.everything.filter(function(b) { return !b.notOwned; }).length, 'On the shelf']]
         .map(function(t) { return '<div class="tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
       $('num-h').textContent = everyYear ? 'All years by the numbers' : S.year + ' by the numbers';
@@ -689,6 +700,8 @@ var M = (function() {
         ['Rated 8+', btn('rated8', S.eightPlus + ' of ' + S.done)],
         ['Fiction', btn('fiction', S.fiction)],
         ['Nonfiction', btn('nonfiction', S.nonfiction)],
+        ['Pages read', S.pagesRead.toLocaleString() + (S.partial ? ' <span class="meta">(' + S.partial.toLocaleString() + ' from DNFs and the current book)</span>' : '')],
+        ['Avg length', S.avgLen ? S.avgLen + '&nbsp;pp' : '–'],
         ['Countries', Object.keys(S.countries).length],
         ['Authors', an.length + top]
       ];
