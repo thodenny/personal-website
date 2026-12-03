@@ -136,7 +136,7 @@ var bookTagLabels = {
 var topEight = [
   "Meditations",
   "1984",
-  "The Alchemist",
+  "Sapiens",
   "The Art Thief",
   "Deep Work",
   "On the Shortness of Life",
