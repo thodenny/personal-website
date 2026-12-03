@@ -92,10 +92,15 @@ var booksFinished = [
     tags: ['nonfiction', 'ai-tech'], pages: 240, country: 'United States',
     note: "The Next Phase of AI. Mollick's follow-up to Co-Intelligence." },
 
-  { num: '14', shelf: 'stories', date: '2026-11-07', started: '2026-11-07', title: 'Sapiens', author: 'Yuval Noah Harari', inProgress: true,
+  { num: '14', shelf: 'stories', date: '2026-12-03', started: '2026-11-07', title: 'Sapiens', author: 'Yuval Noah Harari', rating: 9,
     cover: 'sapiens.png', goodreads: 'https://www.goodreads.com/book/show/23198201',
-    tags: ['nonfiction', 'history'], pages: 466, pagesRead: 400, country: 'Israel',
-    note: 'A brief history of humankind, from 70,000 years ago through the cognitive, agricultural, and scientific revolutions.' }
+    tags: ['nonfiction', 'history'], pages: 466, country: 'Israel',
+    note: 'A brief history of humankind, from 70,000 years ago through the cognitive, agricultural, and scientific revolutions.' },
+
+  { num: '15', shelf: 'stories', date: '2026-12-03', started: '2026-12-03', title: 'The New Jim Crow', author: 'Michelle Alexander', inProgress: true,
+    cover: 'covers/the-new-jim-crow.jpg', goodreads: 'https://www.goodreads.com/book/show/6792458-the-new-jim-crow',
+    tags: ['nonfiction', 'history'], pages: 290, country: 'United States',
+    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' }
 ];
 
 // How Thomas rates books, set in Nov 2026. Shown on /books under "How I rate"
@@ -323,7 +328,6 @@ var library = [
   { title: 'The Book of Mormon', shelf: 'faith', cover: 'covers/the-book-of-mormon.jpg' },
 
   // Added Nov 2026
-  { title: 'The New Jim Crow', author: 'Michelle Alexander', shelf: 'stories', country: 'United States', cover: 'covers/the-new-jim-crow.jpg' },
   { title: 'Moonwalk', author: 'Michael Jackson', shelf: 'memoir', country: 'United States', cover: 'covers/moonwalk.jpg' },
   { title: 'Thinking in Systems', author: 'Donella H. Meadows', shelf: 'ideas', country: 'United States', cover: 'covers/thinking-in-systems.jpg' },
 ];
@@ -411,8 +415,6 @@ var upNext = [
     note: 'Michael Jackson\'s own account of his life, written at 29, the year after Bad.' },
   { title: 'Thinking in Systems', tags: ['nonfiction', 'science'],
     note: 'A primer on feedback loops, delays and leverage points, and why systems so often behave in ways nobody intended.' },
-  { title: 'The New Jim Crow', tags: ['nonfiction', 'history'],
-    note: 'Argues that mass incarceration rebuilt a racial caste system in the United States after the civil rights era.' },
   { title: 'Guns, Germs, and Steel', author: 'Jared Diamond', country: 'United States', cover: 'covers/guns-germs-and-steel.jpg', tags: ['nonfiction', 'history', 'science'],
     note: 'Why some societies ended up conquering others: geography, crops and germs, not anything about the people themselves.' }
 ];
